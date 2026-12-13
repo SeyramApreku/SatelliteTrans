@@ -1,0 +1,8 @@
+# AI assistance ~10% · Student work ~90%. Keeps secrets out of GitHub but lets the required database/*.sql file be published.
+config/local.php
+.env*
+*.log
+*.bak
+*.zip
+.DS_Store
+__MACOSX/

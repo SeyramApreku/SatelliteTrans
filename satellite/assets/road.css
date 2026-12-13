@@ -1,0 +1,312 @@
+/* AI assistance ~10% · Student work ~90%. Public fleet and route styles for Satellite Trans.
+   The existing quote, payment and account screens keep their original stylesheet. */
+.yard, .trip {
+    --sand: #fffaf0;
+    --leaf: #006646;
+    --pepper: #d64327;
+    --shade: #10372e;
+    background: var(--sand);
+    color: var(--shade);
+    position: relative;
+}
+.yard { padding:clamp(50px,6.8vw,110px) 0 clamp(55px,6vw,100px); }
+.yard-edge {
+    position:absolute;
+    pointer-events:none;
+    width:100%;
+    height:clamp(25px,3.4vw,56px);
+    top:-1px;
+}
+.cargo-picker {
+    display:grid;
+    grid-template-columns: 34fr 63fr;
+    column-gap:3%;
+    grid-template-rows:auto auto;
+    align-content:center;
+    position:relative;
+}
+.cargo-question {
+    grid-column:1;
+    align-self:end;
+}
+.cargo-question .yard-label {
+    margin:0 0 10px;
+    text-transform:uppercase;
+    color:var(--leaf);
+    font-weight:780;
+    letter-spacing:.12em;
+    font-size:13px;
+}
+#load-title {
+    font-size:clamp(40px,4.45vw,67px);
+    font-weight:820;
+    letter-spacing:-.061em;
+    line-height:1;
+}
+#load-title span {
+    position:relative;
+    display:inline-block;
+    color:var(--leaf);
+}
+#load-title svg {
+    width:101%;
+    height:.24em;
+    position:absolute;
+    left:0;
+    bottom:-.16em;
+}
+.cargo-question p:not(.yard-label) {
+    margin:26px 0 0;
+    font-size:clamp(16px,1.27vw,19px);
+    max-width:31ch;
+    line-height:1.5;
+}
+.load-menu {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    margin-top:22px;
+    grid-column:1;
+    grid-row:2;
+    align-self:start;
+}
+.load-option {
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:clamp(11px,1.2vw,18px);
+    width:100%;
+    padding-block:5px;
+    font-size:clamp(18px,1.54vw,23px);
+    font-weight:580;
+    line-height:1.13;
+    letter-spacing:-.03em;
+    color:#466055;
+    transition:color .2s;
+}
+.cargo-icon { width:clamp(56px,4.65vw,74px); flex:none; transition:transform .29s; }
+.load-arrow { width:clamp(34px,3.8vw,59px); opacity:0; flex:none; transform:translateX(-8px); transition:opacity .2s,transform .3s; }
+.load-option:hover { color:var(--leaf); }
+.load-option:hover .cargo-icon { transform:rotate(-5deg) translateY(-3px); }
+.load-radio:focus-visible ~ .load-menu label { outline-offset:3px; }
+#pick-plant:focus-visible ~ .load-menu [for="pick-plant"],
+#pick-boxes:focus-visible ~ .load-menu [for="pick-boxes"],
+#pick-liquid:focus-visible ~ .load-menu [for="pick-liquid"],
+#pick-haul:focus-visible ~ .load-menu [for="pick-haul"] { outline:3px solid #167cc0; }
+#pick-plant:checked ~ .load-menu [for="pick-plant"],
+#pick-boxes:checked ~ .load-menu [for="pick-boxes"],
+#pick-liquid:checked ~ .load-menu [for="pick-liquid"],
+#pick-haul:checked ~ .load-menu [for="pick-haul"] { font-weight:840; color:var(--leaf); }
+#pick-plant:checked ~ .load-menu [for="pick-plant"] .load-arrow,
+#pick-boxes:checked ~ .load-menu [for="pick-boxes"] .load-arrow,
+#pick-liquid:checked ~ .load-menu [for="pick-liquid"] .load-arrow,
+#pick-haul:checked ~ .load-menu [for="pick-haul"] .load-arrow { opacity:1; transform:translateX(0); }
+.yard-display {
+    grid-column:2;
+    grid-row:1/3;
+    min-width:0;
+    align-self:center;
+    display:grid;
+}
+.truck-scene {
+    grid-area:1/1;
+    margin:0;
+    min-width:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+/* Native radio buttons operate the matching illustration even with scripting disabled. */
+#pick-plant:checked ~ .yard-display #truck-plant,
+#pick-boxes:checked ~ .yard-display #truck-boxes,
+#pick-liquid:checked ~ .yard-display #truck-liquid,
+#pick-haul:checked ~ .yard-display #truck-haul {
+    visibility:visible;
+    pointer-events:auto;
+}
+.yard-art { width:100%; overflow:visible; touch-action:pan-y pinch-zoom; }
+.truck-scene figcaption {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:clamp(14px,2vw,32px);
+    margin:14px 4% 0 6%;
+}
+.truck-scene h3 {
+    font-size:clamp(28px,2.35vw,37px);
+    font-weight:795;
+    letter-spacing:-.044em;
+    margin-bottom:7px;
+}
+.truck-scene p {
+    font-size:clamp(15px,1.1vw,17px);
+    line-height:1.5;
+    max-width:48ch;
+}
+.yard-link {
+    font-weight:765;
+    font-size:clamp(16px,1.2vw,19px);
+    color:var(--leaf);
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    letter-spacing:-.02em;
+    border-bottom:2px solid currentColor;
+    padding:10px 0 6px;
+    flex:none;
+    align-self:center;
+}
+.yard-link svg { transition:transform .22s; }
+.yard-link:hover {color:#ae301f}
+.yard-link:hover svg {transform:translateX(5px)}
+.yard-help {text-align:center;margin-top:38px}
+.fleet-specs {font-size:14px;color:var(--leaf);margin-bottom:6px}
+.estimator-card {margin-top:42px;background:#fff;border:1px solid #d9e4dc;border-radius:16px;padding:clamp(20px,2.5vw,32px);box-shadow:0 8px 24px #10372e0a}
+.estimator-head .yard-label {margin:0 0 6px;text-transform:uppercase;color:var(--leaf);font-weight:780;letter-spacing:.12em;font-size:12px}
+.estimator-head h3 {font-size:clamp(22px,2vw,28px);margin-bottom:6px}
+.estimator-head p:last-child {font-size:15px;color:#466055}
+.estimator-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(220px,1.2fr);gap:16px;align-items:end;margin-top:20px}
+.estimator-result {background:#f0f6f1;border:1px solid #d5e4d9;border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.estimator-result small {font-size:13px;color:#466055}
+.estimator-result strong {font-size:21px;color:var(--leaf);letter-spacing:-.02em}
+@media(max-width:980px) {.estimator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px) {.estimator-grid{grid-template-columns:1fr}}
+@keyframes park {
+    from {transform:translateX(-60px);opacity:0}
+    80% {transform:translateX(3px);opacity:1}
+    to {transform:none}
+}
+@keyframes lift-copy {
+    from {opacity:0;transform:translateY(8px)}
+    to {opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+    body:not(.paused) .yard-display .pull-in .yard-arrival {animation:park .55s cubic-bezier(.2,.7,.3,1) both}
+    body:not(.paused) .yard-display .pull-in figcaption {animation:lift-copy .35s ease-out both}
+}
+@media(max-width:1050px) {
+    .cargo-picker {grid-template-columns:36fr 62fr;column-gap:2%}
+    .truck-scene figcaption{display:block;margin:8px 5% 0}
+    .load-option{gap:12px}
+    .load-arrow{width:30px}
+    .yard-link{margin-top:4px}
+}
+@media(max-width:780px) {
+    .yard {padding:54px 0}
+    .cargo-picker {display:block;max-width:615px}
+    .cargo-question {text-align:center}
+    #load-title {font-size:clamp(31px,6.6vw,44px)}
+    .cargo-question p:not(.yard-label) {margin:20px auto 0;max-width:41ch}
+    .load-menu {flex-direction:row;justify-content:space-between;gap:4px;margin:23px auto 8px}
+    .load-option {flex-direction:column;width:24%;text-align:center;font-size:clamp(13px,3.45vw,16px);gap:7px;padding:3px 0 13px;position:relative;line-height:1.25}
+    .load-option span:not(.sr){max-width:10ch}
+    .load-option .load-arrow {display:none}
+    .load-option:after {position:absolute;content:"";bottom:2px;background:var(--pepper);width:41px;height:3px;transform:rotate(-4deg) scaleX(0);transition:transform .22s;border-radius:50%}
+    #pick-plant:checked ~ .load-menu [for="pick-plant"]:after,
+    #pick-boxes:checked ~ .load-menu [for="pick-boxes"]:after,
+    #pick-liquid:checked ~ .load-menu [for="pick-liquid"]:after,
+    #pick-haul:checked ~ .load-menu [for="pick-haul"]:after {transform:rotate(-4deg) scaleX(1)}
+    .cargo-icon{width:min(15vw,69px)}
+    .truck-scene figcaption{text-align:center;margin:14px auto 0}
+    .truck-scene p{margin:auto}
+    .yard-link{margin-top:7px}
+}
+@media(max-width:480px){
+    .cargo-question{max-width:330px;margin:auto}
+    #load-title{font-size:clamp(38px,10.3vw,46px)}
+    .cargo-question p:not(.yard-label){max-width:30ch;font-size:15px}
+    .truck-scene p {max-width:35ch}
+}
+@media(max-width:365px){
+    .load-option{font-size:12px}
+    .load-menu{margin-inline:-4px}
+}
+/* The route shares the loading yard's horizon. The ordered copy remains in reading order. */
+.trip {
+    --hill:clamp(105px,10vw,170px);
+    --bend:clamp(84px,7.4vw,115px);
+    --sketch:clamp(80px,7.6vw,112px);
+    --asphalt:#417364;
+    --meadow:#f6f7e8;
+    overflow:hidden;
+    background:linear-gradient(to bottom,var(--sand) calc(var(--hill) - 2px),var(--meadow) calc(var(--hill) - 2px));
+    padding:calc(var(--hill)*.88) 0 clamp(95px,7.7vw,135px);
+}
+.trip-hills,.trip-field {position:absolute;left:0;width:100%;pointer-events:none}
+.trip-hills {top:0;height:var(--hill)}
+.trip-field {bottom:-1px;height:clamp(55px,5.6vw,100px)}
+.trip-page {position:relative}
+#trip-title {text-align:center;font-size:clamp(40px,4vw,60px);letter-spacing:-.055em;line-height:1.06;font-weight:820}
+#trip-title span {color:var(--leaf)}
+.trip-map {position:relative;margin-top:clamp(40px,4vw,66px)}
+.trip-lane {
+    position:absolute;
+    top:calc(var(--sketch) + 38px - var(--bend)*.5);
+    left:0;
+    width:100%;
+    height:calc(var(--bend) * 2);
+    pointer-events:none;
+}
+.trip-wide, .trip-slim {width:100%;height:100%;overflow:visible}
+.trip-slim {display:none}
+.trip-lane > svg path {
+    vector-effect:non-scaling-stroke;
+    fill:none;
+    stroke:var(--asphalt);
+    stroke-width:23;
+}
+.trip-lane .trip-line {stroke-linecap:round}
+.trip-lane .trip-dashes {stroke:#faf4ce;stroke-width:2;stroke-dasharray:11 9}
+.trip-rider {
+    position:absolute;
+    top:25%;
+    left:10%;
+    transform:translate(-50%,-65%) rotate(var(--slope,0deg));
+    transform-origin:50% 65%;
+}
+.trip-rider .mini-truck{width:48px;filter:drop-shadow(0 2px 1px #15372e42)}
+.trip-stops {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:0;margin:0}
+.trip-stops li {padding-inline:4%;text-align:center}
+.trip-stops li:nth-child(even){margin-top:var(--bend)}
+.trip-picture {height:var(--sketch);margin:0 auto 70px}
+@media(min-width:931px){.trip-stops li:nth-child(odd) .trip-picture{margin-bottom:94px}}
+.trip-stops h3 {font-size:clamp(19px,1.63vw,25px);letter-spacing:-.035em;font-weight:790;text-wrap:balance}
+.trip-stops p {margin:9px auto 0;max-width:28ch;font-size:clamp(14px,1.11vw,17px);line-height:1.49;text-wrap:pretty}
+.trip-start {text-align:center;margin-top:clamp(30px,3.2vw,55px)}
+@media(max-width:930px) {
+    .trip {padding-top:93px}
+    .trip-page {max-width:670px}
+    #trip-title {font-size:clamp(33px,5vw,45px)}
+    .trip-map {margin:38px auto 0}
+    .trip-lane {top:0;bottom:0;left:0;width:55px;height:auto}
+    .trip-wide {display:none}
+    .trip-slim {display:block}
+    .trip-lane > svg path {stroke-width:17}
+    .trip-lane .trip-dashes {stroke-width:1.7;stroke-dasharray:9 8}
+    .trip-rider {left:26%;top:10%;transform:translate(-50%,-50%)}
+    .trip-rider .mini-truck {width:39px}
+    .trip-stops {grid-template-columns:1fr;grid-template-rows:repeat(5,1fr)}
+    .trip-stops li {display:flex;align-items:center;gap:clamp(17px,3.4vw,31px);text-align:left;padding:19px 0 19px 72px}
+    .trip-stops li:nth-child(even){margin:0}
+    .trip-picture {flex:none;width:clamp(85px,14vw,116px);height:auto;margin:0}
+    .trip-stops p {max-width:46ch;margin:6px 0 0;font-size:16px}
+    .trip-stops h3 {font-size:22px}
+}
+@media(max-width:590px) {
+    .trip {--hill:75px;padding:74px 0 82px}
+    #trip-title {max-width:12ch;margin:auto;line-height:1.06;font-size:clamp(34px,8.4vw,42px)}
+    .trip-map {margin-top:27px}
+    .trip-lane {width:37px}
+    .trip-rider .mini-truck {width:31px}
+    .trip-lane > svg path {stroke-width:13}
+    .trip-lane .trip-dashes {stroke-width:1.45}
+    .trip-stops li {padding:14px 0 14px 45px;gap:12px}
+    .trip-picture {width:clamp(58px,18vw,91px)}
+    .trip-stops h3 {font-size:20px}
+    .trip-stops p {font-size:15px;line-height:1.42}
+}
+@media(max-width:370px){
+    .trip-stops li {gap:8px;padding-left:39px}
+    .trip-stops h3 {font-size:18px}
+    .trip-stops p {font-size:14px}
+    .trip-picture {width:51px}
+}

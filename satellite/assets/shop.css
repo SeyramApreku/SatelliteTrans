@@ -1,0 +1,42 @@
+/* AI assistance ~10% · Student work ~90%. Storefront, checkout and tracking styles. Uses the colour tokens from site.css. */
+.accent{color:var(--green)}
+.shop-head{padding-bottom:10px}
+.shop-head .intro{max-width:640px;margin-top:14px;font-size:18px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px;margin-top:34px}
+.product{display:flex;flex-direction:column;gap:10px;background:white;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 4px 12px #1b3a2e0a}
+.product:hover{transform:translateY(-4px);box-shadow:0 14px 30px #1b3a2e1c;border-color:#b9d3c4}
+.product-art{width:100%;height:110px;background:var(--tint);border-radius:12px;padding:10px}
+.product-for{font-size:14.5px}
+.product-facts{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px;color:var(--text)}
+.product-facts li{display:flex;gap:9px;align-items:flex-start}.product-facts svg{color:var(--green);margin-top:2px}
+.product-buy{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed var(--line)}
+.price-from small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.price-from strong{font-size:23px;letter-spacing:-.03em}
+.trust{list-style:none;margin:26px 0 0;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 28px;background:var(--tint);border-radius:12px;font-size:14.5px;font-weight:600;color:var(--deep)}
+.trust li{display:flex;gap:9px;align-items:center}
+.custom-quote{margin-top:18px}
+.home-shop{padding-block:clamp(44px,5vw,76px)}
+.home-shop .section-top{align-items:end}
+.checkout-page h1{margin:8px 0 18px}
+.steps{list-style:none;display:flex;gap:10px 22px;flex-wrap:wrap;margin:0 0 24px;padding:0;font-weight:650;color:var(--text)}
+.steps li{display:flex;gap:9px;align-items:center}.steps span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.steps .on{color:var(--deep)}.steps .on span{background:var(--green);color:white}
+.book-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.truck-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.truck-option{position:relative}.truck-option input{position:absolute;opacity:0}
+.truck-card{display:grid;gap:3px;justify-items:start;border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:white}
+.truck-pic{width:100%;height:64px;background:var(--tint);border-radius:8px;margin-bottom:6px;display:grid;place-items:center;color:var(--green)}
+.truck-card em{font-style:normal;color:var(--green);font-weight:750}.truck-card small{color:var(--text)}
+.truck-option:hover .truck-card{border-color:#9fc4b0}
+.truck-option input:checked+.truck-card{border-color:var(--green);background:#f1f9f4;box-shadow:0 0 0 3px #00684222}
+.truck-option input:focus-visible+.truck-card{outline:3px solid #167cc0;outline-offset:3px}
+.summary{position:sticky;top:18px;display:grid;gap:16px;background:var(--tint);border-color:#d5e9dd}
+.summary .total h2{font-size:34px}.summary .block{width:100%}
+.summary-note{font-size:13.5px}
+.track-form{display:flex;gap:10px;margin:22px 0}.track-form input{flex:1;min-width:0;padding:13px 15px;border:1px solid #c4d4ca;border-radius:9px;text-transform:uppercase}
+.track-result{display:grid;gap:18px}
+.track-result .milestones{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.track-result .milestones li{display:flex;gap:12px;align-items:center;color:var(--text)}
+.track-result .milestones span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.track-result .milestones .reached{color:var(--ink)}.track-result .milestones .reached span{background:var(--green);color:white}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}.summary{position:static}.track-form{flex-direction:column}}
+.price-from strong{white-space:nowrap}
