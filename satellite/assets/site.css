@@ -1,4 +1,4 @@
-/* AI assistance ~10% · Student work ~90%. Original responsive styling and transport animations for the supplied brief. */
+/* AI assistance ~10% · Student work ~90%. AI assisted with UI polish for responsive styling and transport animations. */
 @font-face{font-family:"DM Sans";font-weight:100 1000;src:url(fonts/dmsans.woff2) format("woff2");font-display:swap}
 :root{--ink:#102f28;--green:#006842;--deep:#034833;--red:#d83b28;--paper:#f6f8f4;--tint:#eaf4ed;--text:#4f625c;--line:#dce4df;--width:1320px;--radius:16px;--speed:.2s}
 *{box-sizing:border-box}

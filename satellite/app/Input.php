@@ -1,5 +1,5 @@
 <?php
-// AI assistance ~10% · Student work ~90%. Occasional error checks and minor suggestions; student authored the code.
+// AI assistance ~10% · Student work ~90%. AI assisted with targeted debugging and edge-case validation; student authored the code.
 defined('ST_APP') || exit;
 final class Input
 {

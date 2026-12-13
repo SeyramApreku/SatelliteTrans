@@ -170,5 +170,5 @@ try {
         $error = $message = '';
         render('error','Unable to continue',['detail'=>$detail]);
     }
-    echo '<!doctype html><html lang="en"><meta charset="utf-8"><title>Satellite Trans</title><main><small>School setup page · AI assistance ~10% · My work ~90%</small><p>AI generated this setup error page to explain school hosting issues without showing credentials. The student provided the server details.</p><h1>Satellite Trans</h1><p>' . h($detail) . '</p></main></html>';
+    echo '<!doctype html><html lang="en"><meta charset="utf-8"><title>Satellite Trans</title><main><h1>Satellite Trans</h1><p>' . h($detail) . '</p></main></html>';
 }

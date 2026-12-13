@@ -1,4 +1,4 @@
-/* AI assistance ~10% · Student work ~90% (excludes third-party data). Selected Ghana town centroids from GeoNames (CC BY 4.0), https://www.geonames.org/.
+/* AI assistance ~10% · Student work ~90% (excludes third-party data). AI assisted with Leaflet coordinate formatting and validation; Ghana town centroids from GeoNames (CC BY 4.0), https://www.geonames.org/.
    Coordinates only position the optional map. No browser location or live vehicle tracking. */
 (() => {
     'use strict';

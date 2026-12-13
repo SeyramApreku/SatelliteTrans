@@ -1,5 +1,5 @@
 <?php
-// AI assistance ~10% · Student work ~90%. Occasional error checks and minor suggestions; student authored the code.
+// AI assistance ~10% · Student work ~90%. AI assisted with wording and UI polish; student authored the code.
 defined('ST_APP') || exit;
 ?>
 <div class="narrow checkout"><a class="text-link green back" href="<?= bookingLink($booking) ?>"><?= icon('back',17) ?> Booking details</a>

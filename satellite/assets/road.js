@@ -1,4 +1,4 @@
-/* AI assistance ~10% · Student work ~90%. The native cargo picker is usable without these motion enhancements. */
+/* AI assistance ~10% · Student work ~90%. AI assisted with UI polish and motion enhancements for the cargo picker. */
 (() => {
     'use strict';
     const picker = document.querySelector('.cargo-picker');

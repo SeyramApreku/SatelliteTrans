@@ -1,5 +1,5 @@
 <?php
-// AI assistance ~10% · Student work ~90%. The student suggested map-based pickup and delivery selection.
+// AI assistance ~10% · Student work ~90%. The student suggested map-based pickup and delivery selection; AI assisted with coordinate validation edge cases.
 defined('ST_APP') || exit;
 
 final class Stops

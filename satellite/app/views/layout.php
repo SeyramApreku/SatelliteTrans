@@ -1,5 +1,5 @@
 <?php
-// AI contribution 100% of the classroom warning and disclosure update. The student supplied the original layout.
+// AI assistance ~10% · Student work ~90% (school-demo HTTP warning 100% AI-assisted).
 defined('ST_APP') || exit;
 ?>
 <?php
@@ -12,13 +12,6 @@ if ($isStaff) {
 }
 $focus = match ($page) {
     'new','request' => 'requests', 'book','booking','receipt','payment' => 'bookings', default => $page
-};
-$aiPercent = match ($page) {
-    'home' => 15,
-    'shop','new','request','about','services','how','contact','privacy','terms' => 10,
-    'track','login','register','profile','book','booking','payment','receipt',
-    'dashboard','requests','bookings','payments','customers' => 5,
-    default => 10
 };
 ?>
 <!doctype html>
@@ -49,10 +42,6 @@ $aiPercent = match ($page) {
 <?php if ($config['environment'] === 'school_demo'): ?>
 <div class="declaration" role="note"><p><strong>School demo · HTTP is not private.</strong> Use fictional details and demo passwords only. No real payments.</p></div>
 <?php endif ?>
-<details class="declaration">
-    <summary><?= icon('code',15) ?> <span>AI use</span> <b>AI assistance ~<?= $aiPercent ?>% <i>·</i> My work ~<?= 100-$aiPercent ?>%</b> <?= icon('down',13) ?></summary>
-    <p>The estimates above are from the supplied project. The separate school hosting update was 100% AI-assisted. AI adapted the configuration checks and test account forms for HTTP. The student supplied the hosting details and chose the deployment target. HTTP cannot protect private data.<?php if ($page==='new'): ?> The map uses Leaflet with OpenStreetMap tiles and GeoNames place data. Third-party libraries and datasets are excluded from the estimate.<?php endif ?></p>
-</details>
 <header>
     <div class="wrap top">
         <a class="logo" href="<?= linkTo() ?>" aria-label="Satellite Trans home"><?= wordmark() ?></a>

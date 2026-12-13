@@ -1,5 +1,5 @@
 <?php
-// AI assistance ~10% · Student work ~90%. Occasional error checks and minor suggestions; student authored the code.
+// AI assistance ~10% · Student work ~90%. AI assisted with webhook signature and error-handling checks; student authored the code.
 defined('ST_APP') || exit;
 // Paystack cannot supply a browser session. Authenticate the exact bytes before looking up a payment.
 guard($post,'POST required.',405);

@@ -1,4 +1,4 @@
-/* AI assistance ~10% · Student work ~90%. Storefront, checkout and tracking styles. Uses the colour tokens from site.css. */
+/* AI assistance ~10% · Student work ~90%. AI assisted with wording and UI polish for storefront, checkout and tracking styles. */
 .accent{color:var(--green)}
 .shop-head{padding-bottom:10px}
 .shop-head .intro{max-width:640px;margin-top:14px;font-size:18px}

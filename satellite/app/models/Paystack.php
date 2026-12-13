@@ -1,5 +1,5 @@
 <?php
-// AI assistance ~10% · Student work ~90%. Occasional error checks and minor suggestions; student authored the code.
+// AI assistance ~10% · Student work ~90%. AI assisted with Paystack verification and refund error-handling edge cases; student authored the integration.
 defined('ST_APP') || exit;
 interface Gateway
 {

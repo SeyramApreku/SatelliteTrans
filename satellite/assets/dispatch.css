@@ -1,4 +1,4 @@
-/* AI assistance ~10% · Student work ~90%. Forms, route planner, negotiation and dispatch pages. */
+/* AI assistance ~10% · Student work ~90%. AI assisted with wording and UI polish for forms, route planner, negotiation and dispatch pages. */
 :root{--cream:#fffbf1;--clay:#b33923;--sea:#0b6446}
 .auth:not(.edit){background:linear-gradient(167deg,#fffaf0 56%,#eff4e9 56.1%);padding-block:38px 60px}
 .auth-panel{width:min(100%,610px);border-color:#dae5d9}
